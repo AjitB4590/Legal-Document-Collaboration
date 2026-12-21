@@ -1,0 +1,122 @@
+{
+  "purpose": "provided assignment documents",
+  "logical_source_revisions": [
+    {
+      "source_id": "SRC-AGREEMENT",
+      "source_revision": 1,
+      "replaces_source_revision": null,
+      "matter_id": "A-ACQ-001",
+      "files": [
+        {
+          "path": "sources/01_acquisition_agreement_v1.docx",
+          "sha256": "29f9d8000e707f23a7d1fdd24443ba36abb1f364a3de4be1527b062513e3b318"
+        }
+      ],
+      "firm_id": "FIRM-A"
+    },
+    {
+      "source_id": "SRC-TERMS",
+      "source_revision": 1,
+      "replaces_source_revision": null,
+      "matter_id": "A-ACQ-001",
+      "files": [
+        {
+          "path": "sources/02_commercial_terms.pdf",
+          "sha256": "b5b35a14fdecef873f4990ad72d3bc2457392bd977323ebf1c2900b2954ada5f"
+        }
+      ],
+      "firm_id": "FIRM-A"
+    },
+    {
+      "source_id": "SRC-CLIENT-NOTE",
+      "source_revision": 1,
+      "replaces_source_revision": null,
+      "matter_id": "A-ACQ-001",
+      "files": [
+        {
+          "path": "sources/03_bilingual_client_note.docx",
+          "sha256": "7280a8885ca71931559aa13119d35225fe3617a9d8f19c429cbd8af9a185bb4b"
+        }
+      ],
+      "firm_id": "FIRM-A"
+    },
+    {
+      "source_id": "SRC-DILIGENCE",
+      "source_revision": 1,
+      "replaces_source_revision": null,
+      "matter_id": "A-ACQ-001",
+      "files": [
+        {
+          "path": "sources/04_due_diligence_note.pdf",
+          "sha256": "c7ebdfb604c7aefa4fbc4fd14a0f3c2d7fafee323cd9db69ce4acf00ac7b1cf7"
+        }
+      ],
+      "firm_id": "FIRM-A"
+    },
+    {
+      "source_id": "SRC-AMENDMENTS",
+      "source_revision": 1,
+      "replaces_source_revision": null,
+      "matter_id": "A-ACQ-001",
+      "files": [
+        {
+          "path": "sources/05_requested_amendments.docx",
+          "sha256": "c327ada91b3cfde1beb3e384fa1d5da32ddd4ace1f562e451523ac6becaece61"
+        }
+      ],
+      "firm_id": "FIRM-A"
+    },
+    {
+      "source_id": "SRC-CLOSING",
+      "source_revision": 1,
+      "replaces_source_revision": null,
+      "matter_id": "A-ACQ-001",
+      "files": [
+        {
+          "path": "sources/06_closing_checklist.pdf",
+          "sha256": "a383439eb80f9e4632503a7a4794d125a3d8ab97caba41a113c504df525320d2"
+        }
+      ],
+      "firm_id": "FIRM-A"
+    },
+    {
+      "source_id": "SRC-AGREEMENT",
+      "source_revision": 2,
+      "replaces_source_revision": 1,
+      "matter_id": "A-ACQ-001",
+      "files": [
+        {
+          "path": "sources/07_acquisition_agreement_v2.docx",
+          "sha256": "419a9f4b2a01ce02f92fd2fb357f92027c20d82d41b59b89f3d1ecf2baf45f7a"
+        }
+      ],
+      "firm_id": "FIRM-A"
+    },
+    {
+      "source_id": "SRC-ARAVALI-BRIEF",
+      "source_revision": 1,
+      "replaces_source_revision": null,
+      "firm_id": "FIRM-A",
+      "matter_id": "A-RESTRICTED-002",
+      "files": [
+        {
+          "path": "sources/08_aravali_restricted_dispute.pdf",
+          "sha256": "ffafc19981cac0aadb34e34eb4583aa10adafe0ff05a467e33a5cb3ffdbf9bcb"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-MALABAR-AGREEMENT",
+      "source_revision": 1,
+      "replaces_source_revision": null,
+      "firm_id": "FIRM-B",
+      "matter_id": "B-MATTER-001",
+      "files": [
+        {
+          "path": "sources/09_malabar_supplier_agreement.docx",
+          "sha256": "7c79afa22832048a1d00bfc9f78f1015cbbbf81c09d10addf504a4c1e6bdc116"
+        }
+      ]
+    }
+  ]
+}

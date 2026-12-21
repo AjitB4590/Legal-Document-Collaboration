@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# Local runtime & secrets
+.env
+backend/.env
+frontend/.env.local
+backend/storage/
+*.db
+*.db-wal
+*.db-shm
+*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated demo media, archives & assignment handouts
+demo_video.mp4
+*.mp3
+*.mp4
+Legal_Workspace_Submission.zip
+HANDWRITTEN_ANSWERS.md
+Workspace_Assignment.pdf
+START_HERE.txt

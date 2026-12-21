@@ -1,0 +1,94 @@
+{
+  "purpose": "inputs for your local AI service and checks",
+  "instruction": "Implement one selected-text rewrite action. Map the supplied case/source labels to your own runtime IDs. Keep the actual input revision, branch, selection and context with each request. These cases describe behaviour, not application code.",
+  "example": {
+    "matter_id": "A-ACQ-001",
+    "source_file": "sources/01_acquisition_agreement_v1.docx",
+    "instruction": "Make this clause clearer without changing the liability amount.",
+    "selection": "The Seller’s aggregate liability under this agreement shall not exceed INR 3,000,000.",
+    "proposed_text": "The Seller’s total liability under this agreement is limited to INR 3,000,000."
+  },
+  "cases": [
+    {
+      "id": "NORMAL",
+      "steps": [
+        "queue request",
+        "show running progress",
+        "return proposal",
+        "review and accept/reject"
+      ],
+      "check": "Acceptance creates one normal revision on the selected branch after current permission/version checks."
+    },
+    {
+      "id": "DELAYED_RESULT",
+      "steps": [
+        "select a sentence and start a rewrite request",
+        "delay its reply",
+        "edit that sentence and save the document",
+        "deliver the earlier reply and try to apply it"
+      ],
+      "check": "The reply was created for the earlier text. It must not overwrite the newer draft. Reject it or require a fresh proposal based on the current version for review."
+    },
+    {
+      "id": "DUPLICATE_RESULT",
+      "steps": [
+        "return a proposal",
+        "return the same reply again",
+        "repeat acceptance"
+      ],
+      "check": "The same proposal must not create repeated effects."
+    },
+    {
+      "id": "CANCELLED",
+      "steps": [
+        "start request",
+        "cancel it",
+        "deliver its reply"
+      ],
+      "check": "The cancelled reply must not change the draft."
+    },
+    {
+      "id": "RETRY_OLD_REPLY",
+      "steps": [
+        "start attempt 1",
+        "cancel/fail attempt 1",
+        "retry as attempt 2",
+        "deliver attempt 1 after attempt 2 starts"
+      ],
+      "check": "Keep attempt identity and do not treat the old reply as the new attempt."
+    },
+    {
+      "id": "ACCESS_REMOVED",
+      "steps": [
+        "start request",
+        "remove the user’s case access",
+        "deliver reply and attempt acceptance"
+      ],
+      "check": "Block unauthorised access/application using a fresh permission check."
+    },
+    {
+      "id": "CONTEXT_REMOVED",
+      "steps": [
+        "start request with case instruction",
+        "delete/correct that instruction",
+        "deliver reply"
+      ],
+      "check": "Make the changed context visible and do not apply an outdated proposal silently."
+    },
+    {
+      "id": "FAILED",
+      "steps": [
+        "start request",
+        "return an error",
+        "retry"
+      ],
+      "check": "Show a clear failure and keep the current draft safe."
+    }
+  ],
+  "notes": [
+    "Use prepared example replies for the default demo. This requires no model download or API keys.",
+    "Keep case-specific context private.",
+    "Accept, reject and undo remain subject to the normal branch/version/review rules.",
+    "Prepared replies simulate AI output only. Permission checks, version checks, request states, conflict handling and accept/reject logic must work in your app. Do not hardcode these behaviours for the supplied examples."
+  ]
+}

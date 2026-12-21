@@ -1,0 +1,139 @@
+{
+  "purpose": "assignment input",
+  "timezone": "Asia/Kolkata",
+  "scenario_date": "2027-06-22",
+  "firms": [
+    {
+      "id": "FIRM-A",
+      "name": "Mehta & Rao Legal"
+    },
+    {
+      "id": "FIRM-B",
+      "name": "Iyer & Menon Associates"
+    }
+  ],
+  "clients": [
+    {
+      "id": "CLIENT-SAHYADRI",
+      "firm_id": "FIRM-A",
+      "name": "Sahyadri Components Private Limited"
+    },
+    {
+      "id": "CLIENT-ARAVALI",
+      "firm_id": "FIRM-A",
+      "name": "Aravali Research"
+    },
+    {
+      "id": "CLIENT-MALABAR",
+      "firm_id": "FIRM-B",
+      "name": "Malabar Trading"
+    }
+  ],
+  "matters": [
+    {
+      "id": "A-ACQ-001",
+      "firm_id": "FIRM-A",
+      "client_id": "CLIENT-SAHYADRI",
+      "name": "Sahyadri acquisition"
+    },
+    {
+      "id": "A-RESTRICTED-002",
+      "firm_id": "FIRM-A",
+      "client_id": "CLIENT-ARAVALI",
+      "name": "Restricted review"
+    },
+    {
+      "id": "B-MATTER-001",
+      "firm_id": "FIRM-B",
+      "client_id": "CLIENT-MALABAR",
+      "name": "Separate supplier matter"
+    }
+  ],
+  "users": [
+    {
+      "id": "A-PARTNER",
+      "firm_id": "FIRM-A",
+      "name": "Maya Sen",
+      "email": "maya@mehtarao.example",
+      "role": "partner"
+    },
+    {
+      "id": "A-EDITOR-1",
+      "firm_id": "FIRM-A",
+      "name": "Arjun Rao",
+      "email": "arjun@mehtarao.example",
+      "role": "editor"
+    },
+    {
+      "id": "A-EDITOR-2",
+      "firm_id": "FIRM-A",
+      "name": "Nisha Verma",
+      "email": "nisha@mehtarao.example",
+      "role": "editor"
+    },
+    {
+      "id": "A-REVIEWER",
+      "firm_id": "FIRM-A",
+      "name": "Kabir Das",
+      "email": "kabir@reviewer.example",
+      "role": "invited_reviewer"
+    },
+    {
+      "id": "B-MEMBER",
+      "firm_id": "FIRM-B",
+      "name": "Leena Shah",
+      "email": "leena@iyermenon.example",
+      "role": "partner"
+    }
+  ],
+  "matter_memberships": [
+    {
+      "user_id": "A-PARTNER",
+      "matter_id": "A-ACQ-001",
+      "role": "partner"
+    },
+    {
+      "user_id": "A-PARTNER",
+      "matter_id": "A-RESTRICTED-002",
+      "role": "partner"
+    },
+    {
+      "user_id": "A-EDITOR-1",
+      "matter_id": "A-ACQ-001",
+      "role": "editor"
+    },
+    {
+      "user_id": "A-EDITOR-1",
+      "matter_id": "A-RESTRICTED-002",
+      "role": "editor"
+    },
+    {
+      "user_id": "A-EDITOR-2",
+      "matter_id": "A-ACQ-001",
+      "role": "editor"
+    },
+    {
+      "user_id": "A-REVIEWER",
+      "matter_id": "A-ACQ-001",
+      "role": "invited_reviewer"
+    },
+    {
+      "user_id": "B-MEMBER",
+      "matter_id": "B-MATTER-001",
+      "role": "partner"
+    }
+  ],
+  "notes": [
+    "Nisha Verma (A-EDITOR-2) must not access the Aravali Research dispute (A-RESTRICTED-002).",
+    "Leena Shah and other Iyer & Menon Associates users must not access any Mehta & Rao Legal case.",
+    "Kabir Das (A-REVIEWER) has already accepted an invitation for the starting state. Also implement and test fresh single-use invitations and expiry.",
+    "Revoke Nisha Verma’s access to the Sahyadri purchase case during the combined failure scenario.",
+    "Demonstrate two or three editing sessions using Arjun Rao and Nisha Verma. Maya Sen may make a third independent edit. Five accounts are supplied for permission checks, not a load test.",
+    "These identifiers describe input data. Map them into your own schema. Generate your own secure local passwords/session credentials and document test access.",
+    "Import sources/08_aravali_restricted_dispute.pdf (Aravali restricted dispute brief) into the Aravali Research dispute (A-RESTRICTED-002). Import sources/09_malabar_supplier_agreement.docx (Malabar supplier agreement) into the Malabar Trading supplier dispute (B-MATTER-001). Show Maya reading the Aravali brief and Leena reading the Malabar agreement before testing denied reads of those same documents.",
+    "These sample cases are fictional scenarios created for this assessment. The sample agreements are examples, not templates for legal use.",
+    "The scenario_date is an example case snapshot date, not the internship submission deadline. Supplied document issue dates are part of the case story.",
+    "Provide a seed/reset command or repeatable setup procedure that restores the starting users, permissions and documents before each test scenario.",
+    "Include the local test-account usernames and passwords in your README. Exclude real account passwords, API keys and confidential client files."
+  ]
+}
