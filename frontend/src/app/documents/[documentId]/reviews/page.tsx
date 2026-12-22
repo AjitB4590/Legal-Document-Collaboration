@@ -10,6 +10,7 @@ import {
   clearStoredSession,
   getStoredToken,
 } from "@/lib/api";
+import { BrandLogo } from "@/components/BrandLogo";
 
 interface BranchItem {
   id: string;
@@ -371,7 +372,11 @@ function ReviewsContent() {
     <>
       <header className="topbar">
         <div className="topbar-inner" style={{ maxWidth: 1280 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+            <Link href="/" aria-label="VAIDH Workspace Home">
+              <BrandLogo tone="light" compact />
+            </Link>
+            <span style={{ color: "rgba(148,163,184,0.4)" }}>|</span>
             <Link href={`/documents/${documentId}/editor`} className="btn btn-sm">
               ← Editor
             </Link>
@@ -380,7 +385,7 @@ function ReviewsContent() {
                 {matterCode}
               </Link>
             ) : null}
-            <strong>Reviews &amp; 3-Way Merge: {docTitle}</strong>
+            <strong style={{ fontSize: "0.96rem" }}>Reviews &amp; 3-Way Merge: {docTitle}</strong>
           </div>
           <span className="badge badge-info">Git-Style DAG</span>
         </div>

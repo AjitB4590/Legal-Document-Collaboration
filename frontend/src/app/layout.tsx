@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Legal Document Collaboration Platform",
+  title: "VAIDH — Collaborative Legal Workspace",
   description:
-    "Phase 0 architecture & setup shell for the IIT Kanpur Exploration Lab Workspace Assignment.",
+    "Strict confidentiality, immutable drafts, and partner-gated merges for multi-client legal matters.",
 };
 
 export default function RootLayout({

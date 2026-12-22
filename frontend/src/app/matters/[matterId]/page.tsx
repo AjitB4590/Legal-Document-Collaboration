@@ -11,6 +11,7 @@ import {
   getStoredToken,
   subscribeMatterEvents,
 } from "@/lib/api";
+import { BrandLogo } from "@/components/BrandLogo";
 
 interface FolderItem {
   id: string;
@@ -763,11 +764,15 @@ export default function MatterPage() {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", flexWrap: "wrap" }}>
+            <Link href="/" aria-label="VAIDH Workspace Home">
+              <BrandLogo tone="light" compact />
+            </Link>
+            <span style={{ color: "rgba(148,163,184,0.4)" }}>|</span>
             <Link href="/" className="btn btn-sm">
               ← Cases
             </Link>
-            <strong>{overview.matter.name}</strong>
+            <strong style={{ fontSize: "0.98rem" }}>{overview.matter.name}</strong>
             <span className="mono muted">{overview.matter.code}</span>
             {overview.matter.is_restricted ? (
               <span className="badge badge-danger">Restricted</span>
@@ -775,7 +780,10 @@ export default function MatterPage() {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <span className="badge badge-info">Role: {overview.my_role}</span>
-            <span className="badge badge-ok">Live Guard</span>
+            <span className="badge badge-ok">
+              <span className="presence-dot" style={{ width: 6, height: 6 }} />
+              Live Guard
+            </span>
           </div>
         </div>
       </header>

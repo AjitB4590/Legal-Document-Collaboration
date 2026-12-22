@@ -4,6 +4,7 @@ import { FormEvent, Suspense, useCallback, useEffect, useMemo, useRef, useState 
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import AIAssistantPanel from "@/components/AIAssistantPanel";
+import { BrandLogo, UserAvatar } from "@/components/BrandLogo";
 import RichEditor from "@/components/RichEditor";
 import {
   ApiError,
@@ -999,41 +1000,20 @@ function EditorContentPage() {
   return (
     <>
       <header className="topbar">
-        <div className="topbar-inner" style={{ maxWidth: 1360 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
+        <div className="topbar-inner" style={{ maxWidth: 1400 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
+            <Link href="/" aria-label="VAIDH Workspace Home">
+              <BrandLogo tone="light" compact />
+            </Link>
+            <span style={{ color: "rgba(148,163,184,0.4)" }}>|</span>
             <Link href={`/matters/${state.document.matter_id}`} className="btn btn-sm">
               ← {state.document.matter_code}
             </Link>
-            <strong>{state.document.title}</strong>
-            <select
-              className="select"
-              aria-label="Active branch"
-              style={{ width: "auto", padding: "0.26rem 0.5rem", fontSize: "0.8rem" }}
-              value={state.branch.id}
-              onChange={(e) => setActiveBranchId(e.target.value)}
-            >
-              {branches.map((b) => (
-                <option key={b.id} value={b.id}>
-                  Branch: {b.name} (v{b.head_version_number})
-                </option>
-              ))}
-            </select>
-            {state.permissions.can_create_branch ? (
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => setShowNewBranch((prev) => !prev)}
-              >
-                + Branch
-              </button>
-            ) : null}
-            <Link
-              href={`/documents/${state.document.id}/reviews`}
-              className="btn btn-sm"
-            >
-              Reviews &amp; Merge
-            </Link>
+            <strong style={{ fontSize: "0.96rem" }}>{state.document.title}</strong>
             <span className="badge badge-info">v{versionNum}</span>
+          </div>
+
+          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
             <span
               className={`badge ${
                 saveStatus === "saved"
@@ -1056,6 +1036,7 @@ function EditorContentPage() {
                 : "Save error"}
             </span>
             <span className={`badge ${wsConnected && !isEffectivelyOffline ? "badge-ok" : "badge-warn"}`}>
+              <span className={`presence-dot ${wsConnected && !isEffectivelyOffline ? "" : "offline"}`} style={{ width: 6, height: 6 }} />
               {wsConnected && !isEffectivelyOffline ? "Live" : "Disconnected"}
             </span>
             {lastLatencyMs !== null ? (
@@ -1064,58 +1045,100 @@ function EditorContentPage() {
               </span>
             ) : null}
           </div>
-
-          <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap", alignItems: "center" }}>
-            {presence.length > 0 ? (
-              <span className="muted" style={{ fontSize: "0.78rem" }}>
-                Online: <strong>{presence.map((p) => p.name).join(", ")}</strong>
-              </span>
-            ) : null}
-            {canEdit ? (
-              <button
-                type="button"
-                className={`btn btn-sm ${simulatedOffline ? "btn-danger" : ""}`}
-                onClick={() => {
-                  const nextOffline = !simulatedOffline;
-                  setSimulatedOffline(nextOffline);
-                  if (nextOffline) {
-                    setSaveStatus("offline");
-                    setNotice({
-                      kind: "warn",
-                      text: "Offline simulation enabled — edits stay safely in this tab until you reconnect.",
-                    });
-                  } else {
-                    setNotice({ kind: "ok", text: "Reconnecting and syncing pending edits..." });
-                  }
-                }}
-              >
-                {simulatedOffline ? "Reconnect" : "Simulate Offline"}
-              </button>
-            ) : null}
-            {canEdit && pendingOps.length > 0 && !isEffectivelyOffline ? (
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => void flushOfflineQueue()}
-              >
-                Retry Sync ({pendingOps.length})
-              </button>
-            ) : null}
-            {canEdit ? (
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                onClick={() => void performSave("Manual save")}
-              >
-                Save Revision
-              </button>
-            ) : null}
-            <button type="button" className="btn btn-sm" onClick={() => void handleExportDocx()}>
-              Export DOCX
-            </button>
-          </div>
         </div>
       </header>
+
+      <div className="editor-subbar">
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+          <select
+            className="select"
+            aria-label="Active branch"
+            style={{ width: "auto", padding: "0.3rem 0.6rem", fontSize: "0.8rem" }}
+            value={state.branch.id}
+            onChange={(e) => setActiveBranchId(e.target.value)}
+          >
+            {branches.map((b) => (
+              <option key={b.id} value={b.id}>
+                Branch: {b.name} (v{b.head_version_number})
+              </option>
+            ))}
+          </select>
+          {state.permissions.can_create_branch ? (
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setShowNewBranch((prev) => !prev)}
+            >
+              + Branch
+            </button>
+          ) : null}
+          <Link
+            href={`/documents/${state.document.id}/reviews`}
+            className="btn btn-sm"
+          >
+            Reviews &amp; Merge
+          </Link>
+        </div>
+
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
+          {presence.length > 0 ? (
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", marginRight: "0.35rem" }}>
+              <div style={{ display: "inline-flex", alignItems: "center" }}>
+                {presence.slice(0, 4).map((p, idx) => (
+                  <span key={p.user_id ?? `${p.name}-${idx}`} style={{ marginLeft: idx === 0 ? 0 : -6, border: "2px solid #fff", borderRadius: 999, display: "inline-flex" }}>
+                    <UserAvatar name={p.name} size={24} />
+                  </span>
+                ))}
+              </div>
+              <span className="muted" style={{ fontSize: "0.78rem" }}>
+                Online: <strong style={{ color: "var(--text)" }}>{presence.map((p) => p.name).join(", ")}</strong>
+              </span>
+            </div>
+          ) : null}
+          {canEdit ? (
+            <button
+              type="button"
+              className={`btn btn-sm ${simulatedOffline ? "btn-danger" : ""}`}
+              onClick={() => {
+                const nextOffline = !simulatedOffline;
+                setSimulatedOffline(nextOffline);
+                if (nextOffline) {
+                  setSaveStatus("offline");
+                  setNotice({
+                    kind: "warn",
+                    text: "Offline simulation enabled — edits stay safely in this tab until you reconnect.",
+                  });
+                } else {
+                  setNotice({ kind: "ok", text: "Reconnecting and syncing pending edits..." });
+                }
+              }}
+            >
+              {simulatedOffline ? "Reconnect" : "Simulate Offline"}
+            </button>
+          ) : null}
+          {canEdit && pendingOps.length > 0 && !isEffectivelyOffline ? (
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => void flushOfflineQueue()}
+            >
+              Retry Sync ({pendingOps.length})
+            </button>
+          ) : null}
+          {canEdit ? (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => void performSave("Manual save")}
+            >
+              Save Revision
+            </button>
+          ) : null}
+          <button type="button" className="btn btn-sm" onClick={() => void handleExportDocx()}>
+            Export DOCX
+          </button>
+        </div>
+      </div>
 
       <main className="container" style={{ maxWidth: 1360 }}>
         {notice ? (
